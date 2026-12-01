@@ -7,11 +7,17 @@
 # upload is refused. A tag goes to Closed testing (Alpha); "Run workflow" in the
 # Actions tab can pick another track.
 #
-# The release is saved in Play but NOT sent for review: finish it in Play Console
-# → Publishing overview → "Submit changes for review". Play refuses to send for
-# review over the API while the app has other unsent changes or a recent
-# rejection ("Changes cannot be sent for review automatically"), which failed
-# the v1.0.6 run after the bundle had already uploaded.
+# Play decides whether an API upload may be sent for review, and rejects the
+# wrong choice either way:
+#   • with other unsent changes or a recent rejection it refuses to send
+#     ("Changes cannot be sent for review automatically"), which failed v1.0.6;
+#   • with nothing pending it insists on sending ("Changes are sent for review
+#     automatically. The query parameter changesNotSentForReview must not be
+#     set"), which failed v1.0.8.
+# So the upload first lets Play send it for review, and only if Play refuses
+# does it retry with the release saved but unsent. In that case, finish it in
+# Play Console → Publishing overview → "Send changes for review". A refused
+# edit is never committed, so the retry reuses the same version code.
 #
 # Built with no --dart-define, so ApiClient uses its production default.
 #
@@ -120,7 +126,21 @@ jobs:
           path: build/app/outputs/bundle/release/app-release.aab
           retention-days: 30
 
-      - uses: r0adkll/upload-google-play@v1.1.3
+      - name: Upload to Google Play
+        id: upload
+        continue-on-error: true
+        uses: r0adkll/upload-google-play@v1.1.3
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.coffeebean.cbtl
+          releaseFiles: build/app/outputs/bundle/release/app-release.aab
+          track: ${{ inputs.track || 'alpha' }}
+          status: completed
+          whatsNewDirectory: distribution/whatsnew
+
+      - name: Upload to Google Play, saved but not sent for review
+        if: steps.upload.outcome == 'failure'
+        uses: r0adkll/upload-google-play@v1.1.3
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           packageName: com.coffeebean.cbtl

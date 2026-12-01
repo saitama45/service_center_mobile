@@ -220,11 +220,13 @@ has seen), edit `distribution/whatsnew/whatsnew-en-US` (≤500 chars; it is also
 new" popup, iOS included, so it must never call the app a beta — Guideline 2.2), commit, then
 push a tag equal to the version name (`v1.0.3`). The job restores the brand fonts, tests, signs from repository secrets,
 and uploads to Closed testing (Alpha); "Run workflow" can target internal/production. It builds
-with no `--dart-define`, so it always targets production. The upload is saved in Play **but not
-sent for review** (`changesNotSentForReview: true`): finish in Play Console → Publishing
-overview → "Submit changes for review". Without that flag Play refused the v1.0.6 commit
-("Changes cannot be sent for review automatically") while other changes were pending, so the
-run failed after the bundle had uploaded and 1.0.6 never reached Play. A tagged build only
+with no `--dart-define`, so it always targets production. **Play rejects the
+`changesNotSentForReview` flag either way, depending on the app's state**: with other changes
+pending or after a rejection it requires it (v1.0.6 failed without it), and with nothing pending
+it forbids it (v1.0.8 failed with it). So the job uploads without the flag (sent for review
+automatically) and, only if Play refuses, retries with it; then finish in Play Console →
+Publishing overview → "Send changes for review". A refused edit is never committed, so the
+retry reuses the same version code. A tagged build only
 lands on Alpha, so when Production is pending, swap the new build into that release yourself.
 
 ## Known pitfalls (details → `docs/knowledge/Decisions.md`)
