@@ -67,8 +67,10 @@ Rules the code must keep:
   `appBarTitle`, `statValue` goes through `AppTextStyles.caps()`, or Android falls back to
   another font mid-word.
 - **Caramel is never text or icons on cream** (1.8:1). Purple is an accent, never a page
-  background: `purpleStraw` for a band that carries text, `purplePop` only for the Purple
-  Aura and squiggle. **One `PurpleAura` per screen**, key moments only (a full card).
+  background: `purpleStraw` for a band that carries text and for every primary button
+  (`CbtlButton.primary` + the `ElevatedButton` theme; marketing asked for more purple on the
+  buttons, 2026-12-01), `purplePop` only for the Purple Aura and squiggle.
+  **One `PurpleAura` per screen**, key moments only (a full card).
 - Flat: no gradients, no card shadows; cards are outlined with `AppColors.line`.
 - The logo, bean-and-leaf, squiggle and burst are traces of the book's rasters, generated into
   `lib/core/brand/brand_art.dart` by `design/src/export-brand-art-dart.cjs`. Swap in the

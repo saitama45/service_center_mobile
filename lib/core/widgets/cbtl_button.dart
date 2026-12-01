@@ -4,7 +4,8 @@ import '../constants/app_dimensions.dart';
 import '../constants/app_text_styles.dart';
 
 enum CbtlButtonVariant {
-  /// Roasted Black block — the single primary action on a screen.
+  /// Purple Straw block — the single primary action on a screen. Marketing
+  /// asked for more purple in the app, on the buttons (2026-12-01).
   primary,
 
   /// Cream with an ink outline — everything alongside the primary.
@@ -109,8 +110,10 @@ class CbtlButton extends StatelessWidget {
   }
 
   _ButtonColors _variantColors(CbtlButtonVariant v) => switch (v) {
+        // Creamy White on Purple Straw reads at 9.4:1. Purple Pop would not
+        // pass at button size, with either cream or ink on it.
         CbtlButtonVariant.primary =>
-          const _ButtonColors(AppColors.roastedBlack, AppColors.creamyWhite),
+          const _ButtonColors(AppColors.purpleStraw, AppColors.creamyWhite),
         CbtlButtonVariant.secondary => const _ButtonColors(
             AppColors.creamyWhite,
             AppColors.roastedBlack,

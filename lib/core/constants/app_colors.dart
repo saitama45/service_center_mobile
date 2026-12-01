@@ -6,8 +6,9 @@ import 'package:flutter/material.dart';
 /// The rules the book sets, which every screen follows:
 ///   • Roasted Black and Creamy White are the base. Keep a layout to one base
 ///     plus one accent; the accent is Golden Caramel.
-///   • Purple is used sparingly, for key brand moments only, and never as a
-///     default background.
+///   • Purple is never a default background. Purple Straw fills the primary
+///     buttons (marketing's request, 2026-12-01) and the bands of key brand
+///     moments; Purple Pop is kept for the Aura and the squiggle.
 ///
 /// The palette is organised in three tiers:
 ///   1. Brand       — the book's seven colours, by their book names.
@@ -19,7 +20,7 @@ class AppColors {
   AppColors._();
 
   // ── Brand (p29) ──────────────────────────────────────────────────────────
-  /// The base. Text, primary buttons, the stamp card, the logo disc.
+  /// The base. Text, the stamp card, the logo disc.
   static const Color roastedBlack = Color(0xFF272323);
 
   /// The base. Page background, and text on Roasted Black.
@@ -39,8 +40,8 @@ class AppColors {
   /// Not for small text: Roasted Black on it reads at 4.47:1.
   static const Color purplePop = Color(0xFFB468E4);
 
-  /// Key moments that carry text, such as "Reward unlocked". Creamy White on
-  /// it reads at 9.4:1.
+  /// Primary buttons, and key moments that carry text such as "Reward
+  /// unlocked". Creamy White on it reads at 9.4:1.
   static const Color purpleStraw = Color(0xFF532D6D);
 
   // ── Roles ────────────────────────────────────────────────────────────────

@@ -4,8 +4,8 @@ import 'core/constants/app_dimensions.dart';
 import 'core/constants/app_text_styles.dart';
 
 /// The April 2026 brand book as a Material theme ("Option D: Craft"):
-/// Creamy White pages, Roasted Black type and actions, Golden Caramel as
-/// the single accent, Herb Display headlines and Booster Sans text.
+/// Creamy White pages, Roasted Black type, Purple Straw buttons, Golden
+/// Caramel as the single accent, Herb Display headlines and Booster Sans text.
 ThemeData buildAppTheme() {
   final colorScheme = ColorScheme.fromSeed(
     seedColor: AppColors.goldenCaramel,
@@ -54,10 +54,10 @@ ThemeData buildAppTheme() {
           IconThemeData(color: AppColors.roastedBlack, size: 22),
     ),
 
-    // The primary action: a Roasted Black block.
+    // The primary action: a Purple Straw block (same as CbtlButton.primary).
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        backgroundColor: AppColors.roastedBlack,
+        backgroundColor: AppColors.purpleStraw,
         foregroundColor: AppColors.creamyWhite,
         disabledBackgroundColor: AppColors.californiaCream,
         disabledForegroundColor: AppColors.ink3,
